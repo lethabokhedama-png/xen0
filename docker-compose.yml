@@ -1,0 +1,42 @@
+services:
+
+  # ── FastAPI Backend ──────────────────────────────────────────
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+    container_name: xen0-api
+    restart: unless-stopped
+    ports:
+      - "8000:8000"           # API + Swagger docs
+    volumes:
+      - ./data:/app/data      # persist reports and logs to host
+    networks:
+      - xen0-net
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+  # ── React / Vite Frontend ────────────────────────────────────
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile.web
+      args:
+        VITE_API_URL: http://localhost:8000
+    container_name: xen0-web
+    restart: unless-stopped
+    ports:
+      - "5173:5173"           # Web UI — accessible on entire network
+    depends_on:
+      api:
+        condition: service_healthy
+    networks:
+      - xen0-net
+
+networks:
+  xen0-net:
+    driver: bridge

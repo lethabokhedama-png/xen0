@@ -1,0 +1,71 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg:      #030508;
+  --surface: #080d12;
+  --panel:   #0c1219;
+  --border:  #0f2a1a;
+  --green:   #00ff6e;
+  --green2:  #00cc58;
+  --dim:     #1a4d2e;
+  --text:    #c8f5d8;
+  --muted:   #4a7a5a;
+  --red:     #ff3a3a;
+  --yellow:  #ffd700;
+  --cyan:    #00e5ff;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body, #root {
+  height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Share Tech Mono', monospace;
+  overflow-x: hidden;
+}
+
+/* CRT scanline overlay */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 0, 0, 0.08) 2px,
+    rgba(0, 0, 0, 0.08) 4px
+  );
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--surface); }
+::-webkit-scrollbar-thumb { background: var(--dim); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--green2); }
+
+/* Selection */
+::selection { background: var(--dim); color: var(--green); }
+
+/* Glow utility */
+.glow { text-shadow: 0 0 6px var(--green), 0 0 14px var(--green); }
+.glow-sm { text-shadow: 0 0 4px var(--green); }
+.border-glow { box-shadow: 0 0 0 1px var(--border), inset 0 0 20px rgba(0,255,110,0.03); }
+.border-glow-active { box-shadow: 0 0 0 1px var(--green2), 0 0 12px rgba(0,255,110,0.15); }
+
+/* Terminal cursor blink */
+.cursor::after {
+  content: '█';
+  animation: blink 1s step-end infinite;
+  color: var(--green);
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}

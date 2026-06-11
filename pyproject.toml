@@ -1,0 +1,81 @@
+[project]
+name = "xen0"
+version = "1.0.0"
+description = "X0 — A unified penetration testing framework orchestrating industry-standard security tools via CLI and Web UI."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [
+    { name = "lethabokhedama-png", email = "lethabokhedama-png@users.noreply.github.com" }
+]
+keywords = ["penetration-testing", "security", "cli", "fastapi", "hacking", "recon", "vulnerability"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Environment :: Web Environment",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Information Technology",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Security",
+    "Topic :: System :: Networking :: Monitoring",
+]
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.111.0",
+    "uvicorn[standard]>=0.29.0",
+    "sqlalchemy>=2.0.0",
+    "aiosqlite>=0.20.0",
+    "typer>=0.12.0",
+    "rich>=13.7.0",
+    "httpx>=0.27.0",
+    "websockets>=12.0",
+    "pydantic>=2.7.0",
+    "pydantic-settings>=2.2.0",
+    "python-dotenv>=1.0.0",
+    "python-multipart>=0.0.9",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-asyncio>=0.23.0",
+    "httpx>=0.27.0",
+    "ruff>=0.4.0",
+    "mypy>=1.10.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/lethabokhedama-png/xen0"
+Repository = "https://github.com/lethabokhedama-png/xen0"
+"Bug Tracker" = "https://github.com/lethabokhedama-png/xen0/issues"
+Documentation = "https://github.com/lethabokhedama-png/xen0#readme"
+
+[project.scripts]
+x0 = "cli.main:app"
+xen0 = "cli.main:app"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["core", "api", "cli"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = false
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]

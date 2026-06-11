@@ -1,0 +1,60 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+.eggs/
+*.egg
+
+# uv / venv
+.venv/
+venv/
+.uv/
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Data (reports, logs — keep structure, not content)
+data/reports/
+data/logs/
+!data/reports/.gitkeep
+!data/logs/.gitkeep
+
+# Node
+node_modules/
+web/dist/
+web/.vite/
+
+# Temp / tool output
+/tmp/sqlmap_x0/
+/tmp/ffuf_x0.json
+/tmp/x0_payload.*
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# mypy / ruff
+.mypy_cache/
+.ruff_cache/
+
+# pytest
+.pytest_cache/
+htmlcov/
+.coverage
+
+# SQLite
+*.db
+*.sqlite3

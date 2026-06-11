@@ -1,0 +1,31 @@
+# ── Build stage ───────────────────────────────────────────────
+FROM node:20-alpine AS builder
+
+WORKDIR /app
+
+COPY web/package.json web/package-lock.json* ./
+RUN npm install
+
+COPY web/ ./
+
+# Inject the API URL for production build
+ARG VITE_API_URL=http://localhost:8000
+ENV VITE_API_URL=$VITE_API_URL
+
+RUN npm run build
+
+# ── Serve stage ───────────────────────────────────────────────
+FROM node:20-alpine
+
+WORKDIR /app
+
+# Use vite preview to serve the built app on the network
+COPY --from=builder /app/dist    ./dist
+COPY --from=builder /app/package.json ./
+COPY --from=builder /app/node_modules ./node_modules
+COPY --from=builder /app/vite.config.js ./
+
+EXPOSE 5173
+
+# preview serves the production build, host 0.0.0.0 = network accessible
+CMD ["npx", "vite", "preview", "--host", "0.0.0.0", "--port", "5173"]

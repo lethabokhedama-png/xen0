@@ -1,0 +1,37 @@
+FROM python:3.12-slim
+
+# Install system security tools
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    nmap \
+    nikto \
+    gobuster \
+    sqlmap \
+    curl \
+    git \
+    && rm -rf /var/lib/apt/lists/*
+
+# Install uv
+RUN curl -Lsf https://astral.sh/uv/install.sh | sh
+ENV PATH="/root/.local/bin:$PATH"
+
+WORKDIR /app
+
+# Copy dependency files first for layer caching
+COPY pyproject.toml ./
+COPY README.md ./
+
+# Install Python dependencies
+RUN uv sync --no-dev
+
+# Copy source
+COPY core/ ./core/
+COPY api/  ./api/
+COPY cli/  ./cli/
+COPY data/ ./data/
+
+# Ensure data dirs exist
+RUN mkdir -p data/reports data/logs
+
+EXPOSE 8000
+
+CMD ["uv", "run", "uvicorn", "api.main:app", "--host", "0.0.0.0", "--port", "8000"]
